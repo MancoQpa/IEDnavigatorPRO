@@ -54,6 +54,12 @@ public class GoosePublisher {
     private int confRev = 1;
     private volatile int stNum = 1;
     private volatile int sqNum = 0;
+    /**
+     * Campo t de la PDU: hora del ultimo cambio de estado (cuando subio stNum), no la de cada
+     * trama (IEC 61850-8-1). Las retransmisiones y el latido repiten el mismo t. Null hasta la
+     * primera trama, que lo fija.
+     */
+    private volatile byte[] tEvento;
     // Serializa las mutaciones de stNum/sqNum entre el hilo del heartbeat y el hilo que dispara
     // el cambio de estado, y unifica la convención "publicar y LUEGO incrementar" para que
     // sqNum sea estrictamente monótono dentro de un mismo stNum (IEC 61850-8-1).
@@ -192,6 +198,7 @@ public class GoosePublisher {
         synchronized (counterLock) {
             stNum++;
             sqNum = 0;
+            tEvento = encodeUtcTime();
             // La hora (t) de un dato es la de su ultimo cambio, como en un IED
             for (DataValue dv : dataValues) if (dv.type == DataValue.Type.UTC_TIME) dv.value = utcAhora();
             publishAndBump();  // publica sqNum=0 y deja sqNum=1
@@ -471,7 +478,9 @@ public class GoosePublisher {
         }
 
         // t [4] UtcTime (8 bytes)
-        writeTagLengthValue(content, 0x84, encodeUtcTime());
+        byte[] t = tEvento;
+        if (t == null) { t = encodeUtcTime(); tEvento = t; }
+        writeTagLengthValue(content, 0x84, t);
 
         // stNum [5] INTEGER
         writeTagLengthValue(content, 0x85, encodeInteger(stNum));

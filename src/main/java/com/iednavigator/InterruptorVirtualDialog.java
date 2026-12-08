@@ -862,7 +862,7 @@ final class InterruptorVirtualDialog extends JDialog {
                 filas.add(new String[]{I18n.t("vint.c.gocb"), GoosePanel.gocbRefDe(g)
                         + "  (" + I18n.t(goose.publicando(i) ? "vint.goose.publicando" : "vint.p.sinpublicar") + ")"});
                 filas.add(new String[]{I18n.t("vint.c.goid"), nz(g.goID)});
-                filas.add(new String[]{I18n.t("vint.c.dataset"), g.ldInst + "/LLN0$" + nz(g.datSet)});
+                filas.add(new String[]{I18n.t("vint.c.dataset"), g.datSetRef()});
                 filas.add(new String[]{I18n.t("vint.c.appid"), "0x" + nz(g.appID)});
                 filas.add(new String[]{I18n.t("vint.c.mac"), nz(g.macAddress)});
                 filas.add(new String[]{I18n.t("vint.c.vlan"), (g.vlanId >= 0 ? String.valueOf(g.vlanId) : "—")

@@ -118,6 +118,7 @@ public class SclFileProcessor {
                             gcb.lnClass = "LLN0";
                         } else if ("LDevice".equals(parentEl.getTagName())) {
                             gcb.ldInst = parentEl.getAttribute("inst");
+                            gcb.ldName = SclGoCB.nombreLd(parentEl);
                             break;
                         }
                     }
@@ -235,6 +236,7 @@ public class SclFileProcessor {
                             gcb.lnClass = "LLN0";
                         } else if ("LDevice".equals(parentEl.getTagName())) {
                             gcb.ldInst = parentEl.getAttribute("inst");
+                            gcb.ldName = SclGoCB.nombreLd(parentEl);
                             break;
                         }
                     }

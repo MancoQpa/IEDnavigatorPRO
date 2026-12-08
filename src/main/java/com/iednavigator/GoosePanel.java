@@ -215,7 +215,7 @@ class GoosePanel {
 
     /** gocbRef con que se publica el GoCB (el mismo que pone {@link #createPublisherForGoCB}). */
     static String gocbRefDe(SclGoCB g) {
-        return g.ldInst + "/LLN0$GO$" + g.cbName;
+        return g.gocbRef();
     }
 
     boolean publicando(int i) { return activePublishers.containsKey(i); }
@@ -1146,10 +1146,12 @@ class GoosePanel {
         // la desmarco antes de cargar los GoCB, los nuevos tienen que respetarlo.
         pub.setTestMode(cbSimulado == null || cbSimulado.isSelected());
 
-        String gocbRef = gcb.ldInst + "/LLN0$GO$" + gcb.cbName;
+        // Con el nombre del IED delante (8-1): un IED real compara gocbRef y datSet con lo
+        // configurado en su suscripcion y descarta la trama si no coinciden.
+        String gocbRef = gcb.gocbRef();
         pub.setGocbRef(gocbRef);
         pub.setGoId(gcb.goID != null && !gcb.goID.isEmpty() ? gcb.goID : gcb.cbName);
-        pub.setDatSet(gcb.ldInst + "/LLN0$" + (gcb.datSet != null ? gcb.datSet : "DataSet1"));
+        pub.setDatSet(gcb.datSetRef());
 
         if (gcb.appID != null && !gcb.appID.isEmpty()) {
             try {
@@ -2401,6 +2403,7 @@ class GoosePanel {
                             gcb.lnClass = "LLN0";
                         } else if ("LDevice".equals(parentEl.getTagName())) {
                             gcb.ldInst = parentEl.getAttribute("inst");
+                            gcb.ldName = SclGoCB.nombreLd(parentEl);
                             break;
                         }
                     }
@@ -2509,6 +2512,7 @@ class GoosePanel {
                             gcb.lnClass = "LLN0";
                         } else if ("LDevice".equals(parentEl.getTagName())) {
                             gcb.ldInst = parentEl.getAttribute("inst");
+                            gcb.ldName = SclGoCB.nombreLd(parentEl);
                             break;
                         }
                     }

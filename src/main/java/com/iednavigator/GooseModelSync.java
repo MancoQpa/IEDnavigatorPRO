@@ -129,9 +129,9 @@ public final class GooseModelSync {
                                                     List<SclDataSet> dataSets) {
         GoosePublisher pub = new GoosePublisher();
 
-        pub.setGocbRef(gcb.ldInst + "/LLN0$GO$" + gcb.cbName);
+        pub.setGocbRef(gcb.gocbRef());
         pub.setGoId(gcb.goID != null && !gcb.goID.isEmpty() ? gcb.goID : gcb.cbName);
-        pub.setDatSet(gcb.ldInst + "/LLN0$" + (gcb.datSet != null ? gcb.datSet : "DataSet1"));
+        pub.setDatSet(gcb.datSetRef());
 
         if (gcb.appID != null && !gcb.appID.isEmpty()) {
             try {
