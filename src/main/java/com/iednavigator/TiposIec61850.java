@@ -23,6 +23,12 @@ final class TiposIec61850 {
 
     private TiposIec61850() { }
 
+    /** bType de SCL de un atributo: como {@link #bType(BdaType)}, pero distingue SvOptFlds. */
+    static String bType(com.beanit.iec61850bean.BasicDataAttribute bda) {
+        if (bda instanceof com.beanit.iec61850bean.BdaSvOptFlds) return "SvOptFlds";
+        return bType(bda.getBasicType());
+    }
+
     /** bType de SCL para un tipo básico ("BOOLEAN", "Dbpos", "VisString255"…); "Struct" si no hay. */
     static String bType(BdaType t) {
         if (t == null) return "Struct";

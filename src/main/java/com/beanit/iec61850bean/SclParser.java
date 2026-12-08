@@ -1179,6 +1179,8 @@ public class SclParser {
       return new BdaTapCommand(new ObjectReference(ref), fc, sAddr, dchg, dupd);
     } else if (bType.equals("OptFlds")) {
       return new BdaOptFlds(new ObjectReference(ref), fc);
+    } else if (bType.equals("SvOptFlds")) {
+      return new BdaSvOptFlds(new ObjectReference(ref), fc, sAddr, dchg, dupd);
     } else if (bType.equals("TrgOps")) {
       return new BdaTriggerConditions(new ObjectReference(ref), fc);
     } else if (bType.equals("EntryID")) {

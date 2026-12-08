@@ -357,6 +357,12 @@ because `classes` comes first in the classpath). Each file says why and what cha
   sends 6. The class size stays 7 so the client still **accepts** 6 and 7 bits
   (`setValueFromMmsDataObj` rejects a longer bit-string). `test/TestMotivoReporte`.
 
+- `BdaSvOptFlds.java` (2026-12-08, own class): the `SvOptFlds` basic type (MSVCB/USVCB
+  `optFlds`, `LTRK.MsvcbTrk.optFlds`), a 5-bit bit-string. The library did not know it and
+  rejected every merging-unit CID (Hitachi SAM600) with "Invalid bType: SvOptFlds";
+  `SclParser` creates it. Its `BdaType` is `OPTFLDS` (the library has no generic bit-string
+  type); `TiposIec61850.bType(bda)` and `CatalogoIec61850.tipoNorma` recognize the class and
+  say `SvOptFlds`, so the properties panel and `SclExporter` do not call it OptFlds.
 - Own classes in the same package (not shadows), 2026-11-15: `NodoFcDeLn` (reading a whole
   FC of an LN, `LLN0$ST`, which the commercial tool does on discovery; hooked in `ServerModel`,
   `test/TestLecturaFcDeLn`) and `ReferenciasEnReporte` (inserts the data references when a

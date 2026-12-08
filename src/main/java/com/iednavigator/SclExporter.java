@@ -905,7 +905,7 @@ public final class SclExporter {
             ModelNode n = elem();
             if (n instanceof ConstructedDataAttribute) return "Struct";
             if (n instanceof BasicDataAttribute) {
-                return ex.mapBType(((BasicDataAttribute) n).getBasicType());
+                return TiposIec61850.bType((BasicDataAttribute) n);
             }
             return "Struct";
         }
@@ -943,10 +943,6 @@ public final class SclExporter {
         }
     }
 
-    /** BdaType de iec61850bean → bType de SCL (IEC 61850-6 tabla de tipos básicos). */
-    private String mapBType(BdaType t) {
-        return TiposIec61850.bType(t);
-    }
 
     /**
      * Infiere el cdc del DO a partir de los DA que expone (IEC 61850-7-3).
@@ -973,7 +969,7 @@ public final class SclExporter {
             if (h == null || h.node.getChildren() == null) continue;
             for (ModelNode c : h.node.getChildren()) {
                 if ("ctlVal".equals(c.getName()) && c instanceof BasicDataAttribute) {
-                    return mapBType(((BasicDataAttribute) c).getBasicType());
+                    return TiposIec61850.bType((BasicDataAttribute) c);
                 }
             }
         }

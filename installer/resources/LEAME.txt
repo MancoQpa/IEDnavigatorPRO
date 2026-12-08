@@ -2,6 +2,21 @@
 =====================================================
 Para instrucciones de instalacion y uso, ver README.txt
 
+v4.14.3
+-----
+- Abre los CID/ICD de merging units (por ejemplo Hitachi SAM600). Traen el tipo SvOptFlds
+  (opciones del control de Sampled Values, en LTRK.MsvcbTrk.optFlds), que la biblioteca
+  IEC 61850 no conocia: la carga se cortaba con "Invalid bType: SvOptFlds". Ahora se lee
+  como bit-string de 5 bits, se muestra como SvOptFlds y se exporta con ese nombre.
+
+v4.14.2
+-----
+- GOOSE publicado: gocbRef y datSet llevan el nombre del IED delante del LD
+  (IEDLD/LLN0$GO$gcb), como pide IEC 61850-8-1. Un IED real compara esas referencias con
+  su suscripcion y descartaba la trama si no coincidian.
+- El campo t de la trama es la hora del ultimo cambio de estado: las retransmisiones y el
+  latido repiten el mismo t, como un IED.
+
 v4.14.1
 -----
 - GOOSE publicado: cada dato sale con su tipo real, tomado del modelo. Hasta la v4.14.0

@@ -129,6 +129,7 @@ final class CatalogoIec61850 {
     static String tipoNorma(BasicDataAttribute bda) {
         String ref = bda.getReference().toString();
         String da = ref.substring(ref.lastIndexOf('.') + 1);
+        if (bda instanceof com.beanit.iec61850bean.BdaSvOptFlds) return "SvOptFlds";
         BdaType t = bda.getBasicType();
         if (t == null) return "";
         if ((t == BdaType.DOUBLE_BIT_POS || t == BdaType.CHECK) && da.equals("Check")) return "Check";

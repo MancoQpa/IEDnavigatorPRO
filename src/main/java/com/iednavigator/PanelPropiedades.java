@@ -254,7 +254,7 @@ final class PanelPropiedades extends JPanel {
                     } else {
                         f.add(valor(I18n.t("props.value"), bda, info, r));
                     }
-                    String mms = TiposIec61850.bType(bda.getBasicType());
+                    String mms = TiposIec61850.bType(bda);
                     if (!mms.equals(tipo) && !"Struct".equals(mms)) {
                         f.add(new Fila(I18n.t("props.mms"), mms, false, true, false));
                     }
