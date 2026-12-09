@@ -2,6 +2,13 @@
 =====================================================
 Para instrucciones de instalacion y uso, ver README.txt
 
+v4.14.5
+-----
+- Cliente: se conecta a merging units (por ejemplo Hitachi SAM600) y a simuladores que sirven
+  su CID. La biblioteca no reconocia el SvOptFlds (5 bits) al traer el modelo por MMS: la
+  conexion caia al armado manual, sin el LN de seguimiento (LTRK) y sin DataSets. Ahora el
+  modelo llega completo.
+
 v4.14.4
 -----
 - GOOSE: la casilla "Publicar como simulado" recuerda la ultima eleccion entre sesiones (la
