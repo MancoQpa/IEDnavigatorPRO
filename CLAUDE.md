@@ -363,6 +363,11 @@ because `classes` comes first in the classpath). Each file says why and what cha
   `SclParser` creates it. Its `BdaType` is `OPTFLDS` (the library has no generic bit-string
   type); `TiposIec61850.bType(bda)` and `CatalogoIec61850.tipoNorma` recognize the class and
   say `SvOptFlds`, so the properties panel and `SclExporter` do not call it OptFlds.
+- `DataDefinitionResParser.java` (2026-12-09): original v1.9.0 source (sources jar from Maven
+  Central), one change. The client decoder only knew bit-strings of 13, 10, 6 and 2 bits:
+  `retrieveModel()` failed with "Unknown data type received ....optFlds" against a merging unit
+  (SAM600 `LTRK.MsvcbTrk.optFlds`, FC SR) or a server serving its CID. A 5-bit bit-string is
+  now a `BdaSvOptFlds`. `test/TestSvOptFldsCliente` (optional CID argument).
 - Own classes in the same package (not shadows), 2026-11-15: `NodoFcDeLn` (reading a whole
   FC of an LN, `LLN0$ST`, which the commercial tool does on discovery; hooked in `ServerModel`,
   `test/TestLecturaFcDeLn`) and `ReferenciasEnReporte` (inserts the data references when a
