@@ -1810,6 +1810,38 @@ public class IEC61850Server implements ServerEventListener {
     public void ponerTiempoCierreMs(long ms) { com.iednavigator.mando.EstadoLocal.tiempoCierreMs = Math.max(0, ms); }
     public void ponerTiempoFallaMs(long ms) { com.iednavigator.mando.EstadoLocal.tiempoFallaMs = Math.max(0, ms); }
 
+    // Tiempos de maniobra guardados entre sesiones (mismo nodo que el resto de la ventana del
+    // interruptor virtual). Antes volvían a 100 ms al reiniciar y la maniobra parecía
+    // instantánea. Solo los guarda la ventana (lo que elige el instructor): las pruebas fijan
+    // sus tiempos con ponerTiempo*() sin pisar los del usuario.
+    private static final java.util.prefs.Preferences PREFS_TIEMPOS =
+            java.util.prefs.Preferences.userRoot().node("iednavigator/vint");
+    static final String PREF_T_APERTURA = "tiempo.apertura.ms";
+    static final String PREF_T_CIERRE = "tiempo.cierre.ms";
+    static final String PREF_T_FALLA = "tiempo.falla.ms";
+
+    /** Carga los tiempos guardados; sin guardar, quedan los actuales. Se llama al iniciar la app. */
+    public void cargarTiemposManiobra() {
+        try {
+            ponerTiempoAperturaMs(PREFS_TIEMPOS.getLong(PREF_T_APERTURA, tiempoAperturaMs()));
+            ponerTiempoCierreMs(PREFS_TIEMPOS.getLong(PREF_T_CIERRE, tiempoCierreMs()));
+            ponerTiempoFallaMs(PREFS_TIEMPOS.getLong(PREF_T_FALLA, tiempoFallaMs()));
+        } catch (RuntimeException e) {
+            if (listener != null) listener.onLog("No se pudieron leer los tiempos de maniobra guardados: " + e.getMessage());
+        }
+    }
+
+    /** Guarda los tiempos actuales para la próxima sesión. */
+    public void guardarTiemposManiobra() {
+        try {
+            PREFS_TIEMPOS.putLong(PREF_T_APERTURA, tiempoAperturaMs());
+            PREFS_TIEMPOS.putLong(PREF_T_CIERRE, tiempoCierreMs());
+            PREFS_TIEMPOS.putLong(PREF_T_FALLA, tiempoFallaMs());
+        } catch (RuntimeException e) {
+            if (listener != null) listener.onLog("No se pudieron guardar los tiempos de maniobra: " + e.getMessage());
+        }
+    }
+
     /** Llave local del aparato: true = LOCAL (no acepta órdenes por comunicaciones). */
     public Boolean enLocal(String ref) {
         return serverModel == null ? null : com.iednavigator.mando.EstadoLocal.enLocal(serverModel, ref);

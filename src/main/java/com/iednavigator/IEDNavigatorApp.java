@@ -324,6 +324,7 @@ public class IEDNavigatorApp extends JFrame {
 
         client = new IEC61850Client();
         server = new IEC61850Server();
+        server.cargarTiemposManiobra();   // los del interruptor virtual, de la sesion anterior
 
         // Wire up ServerListener so client writes refresh the server UI
         server.setServerListener(new IEC61850Server.ServerListener() {

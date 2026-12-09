@@ -1290,11 +1290,17 @@ final class InterruptorVirtualDialog extends JDialog {
             p.add(deslizador(slCierre, lCierre, "vint.i.cierre"));
             slApertura.addChangeListener(e -> {
                 lApertura.setText(I18n.t("vint.i.ms", String.valueOf(slApertura.getValue())));
-                if (!sincronizando) srv.ponerTiempoAperturaMs(slApertura.getValue());
+                if (!sincronizando) {
+                    srv.ponerTiempoAperturaMs(slApertura.getValue());
+                    if (!slApertura.getValueIsAdjusting()) srv.guardarTiemposManiobra();
+                }
             });
             slCierre.addChangeListener(e -> {
                 lCierre.setText(I18n.t("vint.i.ms", String.valueOf(slCierre.getValue())));
-                if (!sincronizando) srv.ponerTiempoCierreMs(slCierre.getValue());
+                if (!sincronizando) {
+                    srv.ponerTiempoCierreMs(slCierre.getValue());
+                    if (!slCierre.getValueIsAdjusting()) srv.guardarTiemposManiobra();
+                }
             });
             JLabel tAyuda = VintComponentes.tenue(I18n.t("vint.i.tiempos.h"), 10.5f);
             p.add(izq(tAyuda));
@@ -1332,7 +1338,10 @@ final class InterruptorVirtualDialog extends JDialog {
             p.add(deslizador(slFalla, lFalla, "vint.i.falla"));
             slFalla.addChangeListener(e -> {
                 lFalla.setText(I18n.t("vint.i.ms", String.valueOf(slFalla.getValue())));
-                if (!sincronizando) srv.ponerTiempoFallaMs(slFalla.getValue());
+                if (!sincronizando) {
+                    srv.ponerTiempoFallaMs(slFalla.getValue());
+                    if (!slFalla.getValueIsAdjusting()) srv.guardarTiemposManiobra();
+                }
             });
             cbRespuesta.setRenderer(new DefaultListCellRenderer() {
                 @Override public Component getListCellRendererComponent(JList<?> l, Object v, int i, boolean s, boolean f) {
@@ -1509,6 +1518,7 @@ final class InterruptorVirtualDialog extends JDialog {
             srv.ponerTiempoAperturaMs(t);
             srv.ponerTiempoCierreMs(t);
             srv.ponerTiempoFallaMs(2000);
+            srv.guardarTiemposManiobra();
             registrar(I18n.t("vint.origen.instructor"), I18n.t("vint.evt.reset", String.valueOf(t), String.valueOf(t)), true);
             sincronizar();
             refrescar();
