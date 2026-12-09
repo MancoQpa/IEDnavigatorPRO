@@ -567,10 +567,13 @@ final class InterruptorVirtualDialog extends JDialog {
         if (gocbs.isEmpty()) {
             ledPub.poner(VintComponentes.APAGADO);
             ledPub.setToolTipText(I18n.t("vint.m.pub.nada"));
+        } else if (!pub.isEmpty() && goose.publicaSimulado()) {
+            // Ambar y no verde: sale, pero un rele en servicio normal lo descarta
+            ledPub.poner(VintComponentes.AMARILLO);
+            ledPub.setToolTipText(I18n.t("vint.m.pub.sim", String.join(", ", pub)));
         } else if (!pub.isEmpty()) {
             ledPub.poner(VintComponentes.VERDE_LED);
-            ledPub.setToolTipText(I18n.t("vint.m.pub.ok", String.join(", ", pub))
-                    + (goose.publicaSimulado() ? " · " + I18n.t("vint.p.simulado") : ""));
+            ledPub.setToolTipText(I18n.t("vint.m.pub.ok", String.join(", ", pub)));
         } else {
             ledPub.poner(VintComponentes.ROJO);
             ledPub.setToolTipText(I18n.t("vint.m.pub.no", String.join(", ", sinPub)));
@@ -868,7 +871,7 @@ final class InterruptorVirtualDialog extends JDialog {
                 filas.add(new String[]{I18n.t("vint.c.vlan"), (g.vlanId >= 0 ? String.valueOf(g.vlanId) : "—")
                         + (g.vlanPriority >= 0 ? " · " + I18n.t("vint.c.prioridad", String.valueOf(g.vlanPriority)) : "")});
             }
-            filas.add(new String[]{I18n.t("vint.c.simulado"), I18n.t(goose.publicaSimulado() ? "vint.c.si" : "vint.c.no")});
+            filas.add(new String[]{I18n.t("vint.c.simulado"), I18n.t(goose.publicaSimulado() ? "vint.c.si.sim" : "vint.c.no")});
             filas.add(new String[]{I18n.t("vint.c.interfaz"), nz(goose.placaElegida())});
         }
 

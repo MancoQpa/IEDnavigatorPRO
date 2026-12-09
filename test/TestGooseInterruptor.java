@@ -40,6 +40,15 @@ public class TestGooseInterruptor {
     private static InterruptorVirtualDialog v;
 
     public static void main(String[] args) throws Exception {
+        // La casilla "simulado" se recuerda en Preferences: la prueba parte de marcada y al
+        // terminar deja la eleccion del usuario como estaba.
+        java.util.prefs.Preferences pr = java.util.prefs.Preferences.userRoot().node("com/iednavigator");
+        String simAntes = pr.get(GoosePanel.PREF_SIMULADO, null);
+        pr.putBoolean(GoosePanel.PREF_SIMULADO, true);
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            if (simAntes == null) pr.remove(GoosePanel.PREF_SIMULADO); else pr.put(GoosePanel.PREF_SIMULADO, simAntes);
+            try { pr.flush(); } catch (Exception ignorada) { }
+        }));
         srv = new IEC61850Server();
         chk("carga test_bay_control.cid", srv.loadSclFile("test/test_bay_control.cid"));
         chk("servidor iniciado", srv.start(10486));
@@ -97,10 +106,14 @@ public class TestGooseInterruptor {
         chk("LED Pub rojo: la posición va en un GoCB sin publicar", VintComponentes.ROJO.equals(led("ledPub")));
         SwingUtilities.invokeAndWait(() -> gp.publicarGoCB(0, true));
         refrescar();
-        chk("publicado desde la ventana: LED Pub verde", VintComponentes.VERDE_LED.equals(led("ledPub")) && gp.publicando(0));
         chk("arranca marcado como simulado (como la pestaña)", gp.publicaSimulado());
+        chk("publicado y simulado: LED Pub ámbar (un relé en servicio lo descarta)",
+                VintComponentes.AMARILLO.equals(led("ledPub")) && gp.publicando(0));
         SwingUtilities.invokeAndWait(() -> gp.ponerPublicaSimulado(false));
         chk("desmarcar simulado desde la ventana", !gp.publicaSimulado());
+        refrescar();
+        chk("publicado sin simular: LED Pub verde", VintComponentes.VERDE_LED.equals(led("ledPub")));
+        chk("la elección queda guardada para la próxima vez", !pr.getBoolean(GoosePanel.PREF_SIMULADO, true));
 
         // 2. Suscripción de disparo
         SuscripcionGoose s = (SuscripcionGoose) campo(InterruptorVirtualDialog.class, v, "suscripcion");

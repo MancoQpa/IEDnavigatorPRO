@@ -2,6 +2,14 @@
 =====================================================
 Para instrucciones de instalacion y uso, ver README.txt
 
+v4.14.4
+-----
+- GOOSE: la casilla "Publicar como simulado" recuerda la ultima eleccion entre sesiones (la
+  primera vez arranca marcada). Antes volvia a marcarse en cada inicio, y un rele en servicio
+  normal descartaba el GOOSE del interruptor virtual sin que se viera por que.
+- Interruptor virtual: el LED "GOOSE Pub" queda ambar (no verde) cuando publica marcado como
+  simulado, con la explicacion en su ayuda; los Datos de conexion dicen lo mismo.
+
 v4.14.3
 -----
 - Abre los CID/ICD de merging units (por ejemplo Hitachi SAM600). Traen el tipo SvOptFlds

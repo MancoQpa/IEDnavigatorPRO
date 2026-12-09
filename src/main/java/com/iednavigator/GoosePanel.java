@@ -92,6 +92,10 @@ class GoosePanel {
 
     /** Casilla de publicación simulada (S-bit + campo simulation del PDU). */
     private JCheckBox cbSimulado;
+    private static final java.util.prefs.Preferences PREFS_GOOSE =
+            java.util.prefs.Preferences.userRoot().node("com/iednavigator");
+    /** Ultima eleccion de "Publicar como simulado" (Preferences). */
+    static final String PREF_SIMULADO = "goose.publicaSimulado";
 
     /**
      * Filtro de retransmisiones, como el boton Retrans. de la herramienta comercial: se capturan siempre
@@ -410,7 +414,10 @@ class GoosePanel {
         cbSimulado.setToolTipText(I18n.t("goose.pub.sim.tip"));
         cbSimulado.setOpaque(false);
         cbSimulado.setForeground(new Color(150, 70, 0));
-        cbSimulado.setSelected(true);
+        // Se recuerda entre sesiones; la primera vez arranca marcada (lo seguro). Marcada por
+        // defecto en cada inicio, un rele en servicio normal descartaba el GOOSE del interruptor
+        // virtual sin que se viera por que (2026-12-06, NARI con GLink_RecvSim deshabilitado).
+        cbSimulado.setSelected(PREFS_GOOSE.getBoolean(PREF_SIMULADO, true));
         cbSimulado.addActionListener(e -> aplicarModoSimulado(cbSimulado.isSelected()));
         row2.add(cbSimulado);
 
@@ -1663,6 +1670,7 @@ class GoosePanel {
      * aplicacion, no una preferencia de presentacion.
      */
     private void aplicarModoSimulado(boolean simulado) {
+        try { PREFS_GOOSE.putBoolean(PREF_SIMULADO, simulado); } catch (Exception ignorada) { }
         if (goosePublisher != null) goosePublisher.setTestMode(simulado);
         for (GoosePublisher pub : activePublishers.values()) {
             if (pub != null) pub.setTestMode(simulado);
